@@ -1,9 +1,9 @@
 # PHIẾU NỘP BÀI – HACKATHON 01
 
-- **Mã đề:** 05
+- **Mã đề:** 01
 - **Họ và tên:** Dương Gia Huy
 - **Lớp:** HCM-KS24-CNTT1
-- **Link repository GitHub:** `(Chưa đẩy lên remote — điền link https://github.com/<username>/HCM-KS24-CNTT1_AIDD_Hackathon01 sau khi push)`
+- **Link repository GitHub:** https://github.com/HuyGia-Dev/HCM-KS24-CNTT1_AIDD_Hackathon01_DuongGiaHuy.git
 - **Hệ điều hành:** Windows
 - **Phiên bản Java, Node.js:** Java 17 (`Eclipse Temurin 17.0.21.1` cho Gradle toolchain, máy có OpenJDK `21.0.13`), Node.js `v22.23.4` (`npm 10.9.9`)
 
