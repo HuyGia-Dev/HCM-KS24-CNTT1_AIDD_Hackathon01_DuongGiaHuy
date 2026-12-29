@@ -1,5 +1,6 @@
 package com.cateringbox.controller;
 
+import com.cateringbox.dto.ChangeQuantityRequest;
 import com.cateringbox.dto.CreateOrderRequest;
 import com.cateringbox.model.MealOrder;
 import com.cateringbox.service.MealOrderService;
@@ -25,6 +26,11 @@ public class MealOrderController {
     return Map.of("orders", mealOrderService.listOrders(status, date));
   }
 
+  @GetMapping("/{id}/history")
+  public Map<String, Object> getOrderHistory(@PathVariable Long id) {
+    return mealOrderService.getOrderHistory(id);
+  }
+
   @PostMapping
   public ResponseEntity<Map<String, MealOrder>> createOrder(@RequestBody CreateOrderRequest request) {
     MealOrder created = mealOrderService.createOrder(request);
@@ -34,5 +40,14 @@ public class MealOrderController {
   @PostMapping("/{id}/confirm")
   public Map<String, MealOrder> confirmOrder(@PathVariable Long id) {
     return Map.of("order", mealOrderService.confirmOrder(id));
+  }
+
+  @PostMapping("/{id}/quantity")
+  public Map<String, Object> changeQuantity(
+      @PathVariable Long id,
+      @RequestBody(required = false) ChangeQuantityRequest request) {
+    int newQuantity = mealOrderService.parseRequiredInteger(
+        request != null ? request.getNewQuantity() : null, "newQuantity");
+    return mealOrderService.changeQuantity(id, newQuantity);
   }
 }
